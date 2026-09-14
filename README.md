@@ -14,8 +14,8 @@ Neither system is here in full, and nothing in this repository runs.
 ## The two systems
 
 ### [GlassLeaf](./glassleaf) — a merchant knowledge graph and the apps over it
-A DynamoDB single-table graph holding **9,000+ brands and 12,000+ outlets** — every café in
-Sydney plus eight cuisine verticals — over a catalogue of **9,000+ food item, ingredient and
+A DynamoDB single-table graph holding **9,000+ brands and 12,000+ outlets** — every café in NSW —
+plus a few in Melbourne and Brisbane — and eight cuisine verticals — over a catalogue of **9,000+ food item, ingredient and
 process names**. 21 Lambda functions across seven service families; two Flutter applications
 from one codebase.
 
