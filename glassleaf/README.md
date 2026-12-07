@@ -3,7 +3,7 @@
 A merchant knowledge graph for the NSW eating-out market, and the two applications that
 read it — one for diners, one for merchants.
 
-**[Illustrated overview →](https://claude.ai/code/artifact/eb4aff22-81ef-4159-bd21-120ff9521c03)**
+![A graph in one DynamoDB table](./graph.png)
 
 ## Shape
 

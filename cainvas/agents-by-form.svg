@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F5496"/></marker>
+    <style>
+      .t{font-size:40px;font-weight:700;fill:#002060}
+      .st{font-size:22px;fill:#595959}
+      .h{font-size:22px;font-weight:700;fill:#002060}
+      .b{font-size:18px;fill:#404040}
+      .m{font-size:17px;fill:#002060;font-family:Consolas, monospace}
+      .k{font-size:17px;fill:#2F5496;font-weight:600}
+      .lane{font-size:15px;font-weight:700;fill:#8496B0;letter-spacing:2px}
+      .box{fill:#fff;stroke:#2F5496;stroke-width:2.5}
+      .core{fill:#EEF3FB;stroke:#002060;stroke-width:3}
+      .row{fill:#F4F6FA;stroke:#B4C1D6;stroke-width:1.5}
+      .ln{stroke:#2F5496;stroke-width:2.5;fill:none;marker-end:url(#a)}
+      .pill{fill:#002060}
+      .pt{font-size:16px;fill:#fff;font-weight:600}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#FAFBFD"/>
+  <text x="60" y="80" class="t">Designing agents and tools by form</text>
+  <text x="60" y="118" class="st">CAInvas · the person who knows the business owns the design; code is generated from it</text>
+
+  <text x="60" y="180" class="lane">CHAT</text>
+  <rect x="60" y="200" width="400" height="390" rx="14" class="box"/>
+  <text x="85" y="240" class="h">Claude, beside the form</text>
+  <text x="85" y="276" class="b">Sees the form on screen and its</text>
+  <text x="85" y="300" class="b">rule findings with every message</text>
+  <text x="85" y="346" class="k">Changes the design through</text>
+  <text x="85" y="370" class="k">one tool only:</text>
+  <text x="85" y="398" class="m">propose_form_change</text>
+  <text x="85" y="446" class="b">No shell. Writes only inside</text>
+  <text x="85" y="470" class="b">the deliverables folder.</text>
+  <text x="85" y="516" class="b">Removals always ask.</text>
+
+  <text x="520" y="180" class="lane">THE FORM IS THE DESIGN</text>
+  <rect x="520" y="200" width="560" height="390" rx="14" class="core"/>
+  <text x="545" y="240" class="h">Agent Forge: 14 sections</text>
+  <text x="545" y="272" class="b">Job · position in the flow · inputs · output · tools</text>
+  <text x="545" y="296" class="b">knowledge · judgement · outcomes and errors</text>
+  <text x="545" y="320" class="b">sensitive data · model and limits · review · evals</text>
+  <text x="545" y="368" class="h">Tool Forge: 6 steps</text>
+  <text x="545" y="400" class="b">Kind · description · inputs · results and errors</text>
+  <text x="545" y="424" class="b">behaviour · examples</text>
+  <rect x="545" y="452" width="510" height="116" rx="8" class="row"/>
+  <text x="565" y="484" class="h" style="font-size:19px">Rules checked on every edit</text>
+  <text x="565" y="512" class="b">Error, warning or tip, each citing its source.</text>
+  <text x="565" y="538" class="k">Errors block saving.</text>
+
+  <text x="1140" y="180" class="lane">CLAUDE'S SWITCH</text>
+  <rect x="1140" y="200" width="400" height="390" rx="14" class="box"/>
+  <rect x="1165" y="228" width="350" height="88" rx="10" class="row"/>
+  <text x="1185" y="262" class="h" style="font-size:20px">Off</text><text x="1185" y="292" class="b">proposals refused</text>
+  <rect x="1165" y="328" width="350" height="88" rx="10" class="row" style="stroke:#002060;stroke-width:2.5"/>
+  <text x="1185" y="362" class="h" style="font-size:20px">Ask (default)</text><text x="1185" y="392" class="b">each one: Accept or Skip</text>
+  <rect x="1165" y="428" width="350" height="88" rx="10" class="row"/>
+  <text x="1185" y="462" class="h" style="font-size:20px">On</text><text x="1185" y="492" class="b">applied directly, with Undo</text>
+  <text x="1165" y="556" class="k">Back to Ask on every reload</text>
+
+  <path d="M460,395 L515,395" class="ln"/>
+  <path d="M1135,395 L1085,395" class="ln"/>
+
+  <text x="60" y="660" class="lane">SAVE WRITES THE PART</text>
+  <rect x="60" y="680" width="700" height="140" rx="14" class="box"/>
+  <text x="85" y="720" class="h">Generated block, never hand-edited</text>
+  <text x="85" y="754" class="b">Design card and spec, rewritten from the form</text>
+  <text x="85" y="796" class="h" style="font-size:20px">+ hand-written part below, kept on every save</text>
+  <path d="M800,590 L620,675" class="ln"/>
+
+  <rect x="840" y="680" width="700" height="140" rx="14" class="box"/>
+  <text x="865" y="720" class="h">Proof</text>
+  <text x="865" y="754" class="b">Conformance test per tool · held-out evals per agent</text>
+  <text x="865" y="784" class="b">192 tests passing across forges, workbench and kits</text>
+  <path d="M760,750 L835,750" class="ln"/>
+
+  <rect x="1300" y="56" width="240" height="40" rx="16" class="pill"/>
+  <text x="1420" y="82" class="pt" text-anchor="middle">Working prototype</text>
+</svg>

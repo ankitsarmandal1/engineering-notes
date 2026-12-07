@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F5496"/></marker>
+    <style>
+      .t{font-size:40px;font-weight:700;fill:#002060}
+      .st{font-size:22px;fill:#595959}
+      .h{font-size:22px;font-weight:700;fill:#002060}
+      .b{font-size:18px;fill:#404040}
+      .m{font-size:17px;fill:#002060;font-family:Consolas, monospace}
+      .k{font-size:17px;fill:#2F5496;font-weight:600}
+      .lane{font-size:15px;font-weight:700;fill:#8496B0;letter-spacing:2px}
+      .box{fill:#fff;stroke:#2F5496;stroke-width:2.5}
+      .core{fill:#EEF3FB;stroke:#002060;stroke-width:3}
+      .row{fill:#F4F6FA;stroke:#B4C1D6;stroke-width:1.5}
+      .ln{stroke:#2F5496;stroke-width:2.5;fill:none;marker-end:url(#a)}
+      .lnd{stroke:#8496B0;stroke-width:2;fill:none;stroke-dasharray:6 5;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#FAFBFD"/>
+  <text x="60" y="80" class="t">A graph in one DynamoDB table</text>
+  <text x="60" y="118" class="st">GlassLeaf · one engine writes every edge · behaviour declared as data, not branches</text>
+
+  <text x="60" y="180" class="lane">ONE PARTITION PER ENTITY</text>
+  <rect x="60" y="200" width="700" height="330" rx="14" class="core"/>
+  <text x="85" y="240" class="m">PK = outlet#…</text>
+  <rect x="85" y="260" width="650" height="52" rx="8" class="row"/>
+  <text x="105" y="293" class="m">SK  META#outlet</text><text x="430" y="293" class="b">the entity itself</text>
+  <rect x="85" y="322" width="650" height="52" rx="8" class="row"/>
+  <text x="105" y="355" class="m">SK  EDGE#in_franchise#…</text><text x="430" y="355" class="b">one relationship, one row</text>
+  <rect x="85" y="384" width="650" height="52" rx="8" class="row"/>
+  <text x="105" y="417" class="m">SK  EDGE#sold_at_outlet#…</text><text x="430" y="417" class="b">one relationship, one row</text>
+  <text x="85" y="475" class="k">Read 1: PK + begins_with(SK)</text>
+  <text x="85" y="502" class="b">everything about this entity, no scan</text>
+
+  <rect x="60" y="560" width="700" height="120" rx="14" class="box"/>
+  <text x="85" y="600" class="h">GSI1: the same edge, read backwards</text>
+  <text x="85" y="632" class="k">Read 2: everything pointing at this entity</text>
+  <text x="85" y="658" class="b">Two access patterns, designed before the features</text>
+  <path d="M410,530 L410,555" class="ln"/>
+
+  <text x="840" y="180" class="lane">THE ENGINE, THE ONLY WRITER OF EDGES</text>
+  <rect x="840" y="200" width="700" height="210" rx="14" class="box"/>
+  <text x="865" y="240" class="h">Rules the engine reads</text>
+  <text x="865" y="276" class="m">SYMMETRIC_RULES</text><text x="1130" y="276" class="b">store a reverse row too</text>
+  <text x="865" y="310" class="m">RESERVED_WRITER</text><text x="1130" y="310" class="b">who may create each edge</text>
+  <text x="865" y="350" class="k">No if (type === …) anywhere.</text>
+  <text x="865" y="376" class="b">A new relationship is a data change, not a deploy.</text>
+
+  <rect x="840" y="440" width="700" height="240" rx="14" class="box"/>
+  <text x="865" y="480" class="h">Store-agnostic core: six functions</text>
+  <text x="865" y="516" class="m">put · get · del</text>
+  <text x="865" y="546" class="m">queryByPK · queryByGSI1</text>
+  <text x="865" y="590" class="b">DynamoDB when deployed;</text>
+  <text x="865" y="616" class="b">an in-memory store under test,</text>
+  <text x="865" y="642" class="b">so the graph rules test in milliseconds</text>
+  <path d="M1190,410 L1190,435" class="ln"/>
+  <path d="M835,560 L765,450" class="ln"/>
+
+  <text x="60" y="760" class="st" style="font-size:19px">Rules are versioned as rows, listable and comparable, and re-read on every invocation, so every call enforces the same version.</text>
+  <text x="60" y="800" class="st" style="font-size:19px">Scale today: 9,000+ brands · 12,000+ outlets · 9,000+ catalogue names.</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F5496"/></marker>
+    <style>
+      .t{font-size:40px;font-weight:700;fill:#002060}
+      .st{font-size:22px;fill:#595959}
+      .h{font-size:22px;font-weight:700;fill:#002060}
+      .b{font-size:18px;fill:#404040}
+      .m{font-size:17px;fill:#002060;font-family:Consolas, monospace}
+      .k{font-size:17px;fill:#2F5496;font-weight:600}
+      .lane{font-size:15px;font-weight:700;fill:#8496B0;letter-spacing:2px}
+      .box{fill:#fff;stroke:#2F5496;stroke-width:2.5}
+      .core{fill:#EEF3FB;stroke:#002060;stroke-width:3}
+      .row{fill:#F4F6FA;stroke:#B4C1D6;stroke-width:1.5}
+      .req{stroke:#B4C1D6;stroke-width:1.5}
+      .ln{stroke:#2F5496;stroke-width:2.5;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#FAFBFD"/>
+  <text x="60" y="80" class="t">The prompt is data</text>
+  <text x="60" y="118" class="st">ResolveRT · every part of a prompt is a row a person can see, name and switch off</text>
+
+  <text x="60" y="180" class="lane">ONE PARTITION PER PERSON</text>
+  <rect x="60" y="200" width="520" height="420" rx="14" class="core"/>
+  <text x="85" y="240" class="m">PK = user#&lt;UserID&gt;</text>
+  <rect x="85" y="262" width="470" height="70" rx="8" class="row"/>
+  <text x="105" y="292" class="m">block#…</text><text x="105" y="318" class="b">rules, specs, files, notes · scope · origin</text>
+  <rect x="85" y="342" width="470" height="70" rx="8" class="row"/>
+  <text x="105" y="372" class="m">thread#…</text><text x="105" y="398" class="b">a conversation: title, written summary</text>
+  <rect x="85" y="422" width="470" height="70" rx="8" class="row"/>
+  <text x="105" y="452" class="m">msg#&lt;thread&gt;#…</text><text x="105" y="478" class="b">one turn</text>
+  <rect x="85" y="502" width="470" height="70" rx="8" class="row"/>
+  <text x="105" y="532" class="m">exclude#&lt;thread&gt;</text><text x="105" y="558" class="b">what this conversation switched off</text>
+  <text x="85" y="600" class="k">One Query returns every possible part</text>
+
+  <text x="640" y="180" class="lane">ONE ASSEMBLER</text>
+  <rect x="640" y="200" width="300" height="420" rx="14" class="box"/>
+  <text x="665" y="240" class="h">assemble()</text>
+  <text x="665" y="276" class="b">Rows become parts,</text>
+  <text x="665" y="300" class="b">each with an id, a size</text>
+  <text x="665" y="324" class="b">and a switch</text>
+  <text x="665" y="374" class="k">Ordered by scope,</text>
+  <text x="665" y="398" class="k">because caching is a</text>
+  <text x="665" y="422" class="k">prefix match</text>
+  <text x="665" y="472" class="b">The conversation goes</text>
+  <text x="665" y="496" class="b">whole or not at all;</text>
+  <text x="665" y="520" class="b">a section of an answer</text>
+  <text x="665" y="544" class="b">can be dropped</text>
+
+  <text x="1000" y="180" class="lane">WHERE EACH PART LANDS IN THE REQUEST</text>
+  <rect x="1000" y="200" width="540" height="420" rx="14" class="box"/>
+  <rect x="1025" y="222" width="490" height="62" rx="8" class="row"/>
+  <text x="1045" y="250" class="h" style="font-size:19px">Tools</text><text x="1045" y="273" class="b" style="font-size:16px">first, so changing them re-bills everything after</text>
+  <rect x="1025" y="294" width="490" height="62" rx="8" class="row"/>
+  <text x="1045" y="322" class="h" style="font-size:19px">system: user scope</text><text x="1045" y="345" class="b" style="font-size:16px">every conversation, cached once</text>
+  <rect x="1025" y="366" width="490" height="62" rx="8" class="row"/>
+  <text x="1045" y="394" class="h" style="font-size:19px">system: session scope</text><text x="1045" y="417" class="b" style="font-size:16px">this conversation, cached within it</text>
+  <rect x="1025" y="438" width="490" height="62" rx="8" class="row"/>
+  <text x="1045" y="466" class="h" style="font-size:19px">messages: the turns, then the new one</text><text x="1045" y="489" class="b" style="font-size:16px">all or none</text>
+  <rect x="1025" y="510" width="490" height="62" rx="8" class="row"/>
+  <text x="1045" y="538" class="h" style="font-size:19px">prompt scope, after the message</text><text x="1045" y="561" class="b" style="font-size:16px">one message only, never breaks the cache</text>
+  <text x="1025" y="600" class="k">Most stable first, most volatile last</text>
+
+  <path d="M580,410 L635,410" class="ln"/>
+  <path d="M940,410 L995,410" class="ln"/>
+
+  <text x="60" y="690" class="lane">THREE READERS OF THE SAME PARTS</text>
+  <rect x="60" y="710" width="470" height="110" rx="14" class="box"/>
+  <text x="85" y="750" class="h">toRequest</text><text x="85" y="784" class="b">what the provider receives</text>
+  <rect x="565" y="710" width="470" height="110" rx="14" class="box"/>
+  <text x="590" y="750" class="h">describe</text><text x="590" y="784" class="b">the panel: each part, its size, its switch</text>
+  <rect x="1070" y="710" width="470" height="110" rx="14" class="box"/>
+  <text x="1095" y="750" class="h">literal</text><text x="1095" y="784" class="b">the request verbatim, before it is sent</text>
+  <text x="60" y="865" class="st" style="font-size:19px">No second implementation, so the preview cannot disagree with what is sent.</text>
+</svg>

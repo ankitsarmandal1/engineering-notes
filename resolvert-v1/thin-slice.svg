@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F5496"/></marker>
+    <style>
+      .t{font-size:40px;font-weight:700;fill:#002060}
+      .st{font-size:22px;fill:#595959}
+      .h{font-size:22px;font-weight:700;fill:#002060}
+      .b{font-size:18px;fill:#404040}
+      .k{font-size:17px;fill:#2F5496;font-weight:600}
+      .lane{font-size:15px;font-weight:700;fill:#8496B0;letter-spacing:2px}
+      .box{fill:#fff;stroke:#2F5496;stroke-width:2.5}
+      .core{fill:#EEF3FB;stroke:#002060;stroke-width:3}
+      .ln{stroke:#2F5496;stroke-width:2.5;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#FAFBFD"/>
+  <text x="60" y="80" class="t">ResolveRT v1: every chat is a ticket</text>
+  <text x="60" y="118" class="st">Archived first version · chat-native issue resolution · MCP server, agent chain, one Lambda</text>
+
+  <text x="60" y="180" class="lane">CONVERSATION</text>
+  <rect x="60" y="200" width="320" height="200" rx="14" class="box"/>
+  <text x="85" y="240" class="h">A thread starts</text>
+  <text x="85" y="274" class="b">Its first message mints an</text>
+  <text x="85" y="298" class="b">untriaged ticket</text>
+  <text x="85" y="340" class="k">No "create ticket" button,</text>
+  <text x="85" y="364" class="k">anywhere</text>
+
+  <text x="440" y="180" class="lane">AGENT CHAIN</text>
+  <rect x="440" y="200" width="330" height="200" rx="14" class="box"/>
+  <text x="465" y="240" class="h">Triage agent</text>
+  <text x="465" y="274" class="b">Schema-constrained extraction</text>
+  <text x="465" y="298" class="b">fills the ticket in</text>
+  <text x="465" y="340" class="k">Fails validation: retried,</text>
+  <text x="465" y="364" class="k">never written then cleaned</text>
+
+  <rect x="830" y="200" width="330" height="200" rx="14" class="box"/>
+  <text x="855" y="240" class="h">Routing agent</text>
+  <text x="855" y="274" class="b">Assigns from a roster</text>
+  <text x="855" y="340" class="k">Roster and transitions in</text>
+  <text x="855" y="364" class="k">one shared domain module</text>
+
+  <text x="1220" y="180" class="lane">TOOL SURFACE</text>
+  <rect x="1220" y="200" width="320" height="200" rx="14" class="core"/>
+  <text x="1245" y="240" class="h">MCP server, 14 tools</text>
+  <text x="1245" y="274" class="b">Official MCP SDK</text>
+  <text x="1245" y="316" class="k">Descriptions written to be</text>
+  <text x="1245" y="340" class="k">selected by, not read</text>
+  <text x="1245" y="372" class="b">Structured errors, always</text>
+
+  <path d="M380,300 L435,300" class="ln"/>
+  <path d="M770,300 L825,300" class="ln"/>
+  <path d="M1160,300 L1215,300" class="ln"/>
+
+  <text x="60" y="470" class="lane">DEPLOYMENT, ≈ US$0 A MONTH AT REST</text>
+  <rect x="60" y="490" width="480" height="210" rx="14" class="box"/>
+  <text x="85" y="530" class="h">API Gateway HTTP API</text>
+  <text x="85" y="564" class="b">Custom domain, ACM certificate</text>
+  <text x="85" y="606" class="h">One Lambda, Node 22, arm64</text>
+  <text x="85" y="640" class="b">Serves the API and the interface</text>
+  <text x="85" y="674" class="b">Polls where a stream can't live</text>
+
+  <rect x="600" y="490" width="460" height="210" rx="14" class="box"/>
+  <text x="625" y="530" class="h">One contract, two backends</text>
+  <text x="625" y="564" class="b">DynamoDB when deployed</text>
+  <text x="625" y="592" class="b">SQLite locally and for MCP</text>
+  <text x="625" y="634" class="k">Same domain rules, so they</text>
+  <text x="625" y="658" class="k">differ only in storage</text>
+
+  <rect x="1120" y="490" width="420" height="210" rx="14" class="box"/>
+  <text x="1145" y="530" class="h">A pipeline that can say no</text>
+  <text x="1145" y="564" class="b">Typecheck and MCP smoke test</text>
+  <text x="1145" y="592" class="b">before any code ships</text>
+  <text x="1145" y="634" class="k">Configuration never ships</text>
+  <text x="1145" y="658" class="k">with code</text>
+
+  <path d="M540,595 L595,595" class="ln"/>
+  <text x="60" y="790" class="st" style="font-size:19px">Superseded by ResolveRT v2, the bring-your-own-key AI harness at resolvert.tech. These notes record the v1 design decisions.</text>
+</svg>
