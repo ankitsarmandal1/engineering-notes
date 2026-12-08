@@ -18,8 +18,8 @@
     </style>
   </defs>
   <rect width="1600" height="900" fill="#FAFBFD"/>
-  <text x="60" y="80" class="t">Designing agents and tools by form</text>
-  <text x="60" y="118" class="st">CAInvas · the person who knows the business owns the design; code is generated from it</text>
+  <text x="60" y="80" class="t">Forged, not written: tools and agents by form</text>
+  <text x="60" y="118" class="st">ToolMaker · business decisions in, controlled code out; the rules decide when it may be generated</text>
 
   <text x="60" y="180" class="lane">CHAT</text>
   <rect x="60" y="200" width="400" height="390" rx="14" class="box"/>

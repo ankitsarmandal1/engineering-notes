@@ -1,17 +1,40 @@
-# Designing agents and tools by form
+# Forged, not written: tools and agents designed by form
 
 ![Form on the right, Claude on the left, code generated from the form](./agents-by-form.png)
 
-## The problem
+## AI can write the code. That stopped being the hard part.
 
-The people who know what an agent should do are rarely the people who can build one. A
-product manager knows that a customer must be verified before their accounts are read, that
-a hardship request must never be answered with a sales offer, and what the customer should
-be told when the core banking system is down. A developer knows how to write a tool schema.
-In most teams that knowledge crosses over in a meeting and is lost in the translation.
+For a business or product team, the question is whether it's the *right* code: the right
+controls, the right handling when something fails, and a clear answer when a risk team asks
+"who allowed this?"
 
-CAInvas (formerly ToolMaker) moves the design into a form that the person who knows the
-business can fill in, with Claude beside it, and generates the code from the form.
+The people who can answer that are rarely the people who write the code. A product manager
+knows that a customer must be verified before their accounts are read, that a hardship
+request must never be answered with a sales offer, and what the customer is told when the
+core banking system is down. In most teams that knowledge crosses over in a meeting and is
+lost in translation.
+
+So in ToolMaker, tools and agents aren't written. They're forged from business decisions:
+
+- What is this tool for, and where in the flow is it used?
+- Can Claude call it, or only code that has already run its checks?
+- What goes in, what comes out, what can go wrong, and what is the customer told when it does?
+- Does it change anything that can't be undone, and if so, who confirms it first?
+- What sensitive data does it see, what must it never pass on, and who approves changes to it?
+
+The form asks those questions. Rules check the answers, each rule citing its source, and
+nothing is generated until the errors are fixed.
+
+## Where each question lives
+
+| Question | In the form |
+|---|---|
+| What is it, and what is it for? | Kind, name and description (Tool Forge); name, job and owner (Agent Forge) |
+| Where is it used? | Position in the flow: who hands it work, who it hands on to, what the caller does if it fails |
+| Who can call it? | Each tool is marked as called by Claude or only by code. Ticking both raises a warning: Claude could call it directly and skip the checks |
+| Can it be undone? | Read-only, destructive, idempotent. A destructive tool without a confirmation step raises a warning |
+| What can go wrong? | Every outcome has a handling (continue, retry, stop or ask the customer), a retry limit and the message the customer reads |
+| What is sensitive? | What it sees, what is never passed on, and which fields are safe to show the customer |
 
 ## The design is the form, not the code
 
@@ -23,11 +46,8 @@ must declare:
 | Tool Forge | 6 steps: kind and name, description, inputs, results and errors, behaviour, examples | one file per tool: a generated block, plus the hand-written `run()` below it |
 | Agent Forge | 14 sections: name and job, position in the flow, inputs, output, tools, knowledge, judgement, outcomes and errors, sensitive data, model and limits, review, evaluation, change log | the agent's design card (`agent.md`) and the generated block of `agent.ts` |
 
-The questions are about the business, not the code: what the agent is for, what it receives
-and from whom, what it must never decide on a guess, what is sensitive, what happens when
-something fails, and what the customer is told. Errors are declared with a handling
-(continue, retry, stop or ask the customer), a retry limit and the message the customer
-reads, in the customer's voice.
+Every question is about the business, not the code. The developer's part is the one thing
+the form can't decide: the body of `run()`, which reaches the real system.
 
 ## Rules are data, with sources
 
@@ -87,13 +107,16 @@ generators and the kits are built and tested. They have produced banking custome
 parts: three tools that verify a customer and read their profile, its open issues and their accounts, and an agent
 that breaks a customer's message into what they're asking for.
 
-**Designed, not yet built.** The next stage is a chat request ("I need a tool that looks up
-a payee") that opens a blank form, with Claude interviewing from the form's own fields in
-plain words. After that come forges for MCP servers and hooks, and a generated README for
-every part. The final step is to put a non-technical person in front of it and measure
-whether they reach a passing build without touching the code. That test is what will prove
-the claim this note makes.
+**What came next.** Using it showed that a long form is the wrong face for this, even when
+the questions are right. So ToolMaker is now frozen as the reference, and its successor,
+CAInvas, keeps the same spec, rules and generator but replaces the form with a drawing of the
+part that you build box by box, each box with its own short conversation with Claude.
+
+**Not yet proven.** The claim this note makes, that someone who knows the business but not
+the code can reach a passing build, has not been tested with a real non-technical person.
+That test is still to come, and it is what will prove the claim.
 
 ---
 
-*From CAInvas, a workbench for designing, generating and testing Claude tools and agents.*
+*From ToolMaker, a workbench for designing, generating and testing Claude tools and agents.
+Its successor, CAInvas, shows the same design as a drawing you build box by box.*

@@ -17,7 +17,7 @@ it concrete. No system is here in full, and nothing in this repository runs.
 |---|---|---|
 | A graph in a single DynamoDB table | [One engine, and behaviour that lives in tables](./glassleaf/02-graph-engine.md) | GlassLeaf |
 | DynamoDB as the context store for AI | [The prompt is data](./resolvert/01-context-store.md) | ResolveRT |
-| Agents and tools designed by form, by the people who know the business | [Designing agents and tools by form](./cainvas/01-agents-by-form.md) | CAInvas |
+| Tools and agents forged from business decisions, with controls built in | [Forged, not written](./toolmaker/01-agents-by-form.md) | ToolMaker |
 | Identity keys that don't silently drop real records | [Identity keys](./glassleaf/01-identity-keys.md) | GlassLeaf |
 | A write path no client can bypass | [The write path](./glassleaf/03-write-path.md) | GlassLeaf |
 | Denormalisation that can't react to its own writes | [The stream projector](./glassleaf/04-stream-projector.md) | GlassLeaf |
@@ -38,9 +38,14 @@ A person composes the whole prompt from parts they can see, name and switch off,
 request before it is sent. Working prototype, live at [resolvert.tech](https://resolvert.tech).
 The archived first version, a chat-native issue tracker, is in [resolvert-v1](./resolvert-v1).
 
-### [CAInvas](./cainvas): a workbench for designing Claude tools and agents
-Forms for tools and agents, rules with sources, Claude as a co-designer under a switch the
-person controls, and code generated from the design. Working prototype.
+### [ToolMaker](./toolmaker): tools and agents forged, not written
+Forms that ask the business questions (what it's for, who may call it, what can go wrong,
+what the customer is told), rules with sources, Claude as a co-designer under a switch the
+person controls, and code generated from the design. Working prototype, frozen as the reference.
+
+### CAInvas: the same design, drawn
+ToolMaker's successor keeps its spec, rules and generator, and replaces the form with a
+drawing of the part, built box by box. Working prototype; a note is to come.
 
 ## What is deliberately not here
 
