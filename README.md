@@ -1,8 +1,8 @@
 # Engineering notes
 
-Ankit Sarmandal · AI Solutions Architect · Sydney, Australia · [linkedin.com/in/ankitsarmandal](https://www.linkedin.com/in/ankitsarmandal)
+Ankit Sarmandal · AI Solutions Architect · Cards and Payments SME · Sydney, Australia · [linkedin.com/in/ankitsarmandal](https://www.linkedin.com/in/ankitsarmandal)
 
-Twenty-five years in payment cards (issuing, merchant acquiring, scheme clearing and
+I have invested Twenty-five years in payment cards (issuing, merchant acquiring, scheme clearing and
 settlement, AUSTRAC reporting) at Westpac, Commonwealth Bank, Citibank, NAB, FIS, Fiserv,
 Visa and Australian Payments Plus. Since 2025 I have also been designing and building AI
 systems, not only specifying them.
